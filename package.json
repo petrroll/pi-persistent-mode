@@ -1,0 +1,21 @@
+{
+	"name": "pi-persistent-mode",
+	"version": "0.1.0",
+	"description": "Codex-style persistent reasoning for GPT-6.3 Astra in pi",
+	"type": "module",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/petrroll/pi-persistent-mode.git"
+	},
+	"keywords": ["pi-package", "pi-extension", "openai", "codex", "persistent-reasoning"],
+	"files": ["extensions", "README.md", "CHANGELOG.md", "LICENSE"],
+	"pi": {
+		"extensions": ["./extensions/persistent-mode.ts"]
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-ai": "*",
+		"@earendil-works/pi-coding-agent": "*",
+		"typebox": "*"
+	}
+}
