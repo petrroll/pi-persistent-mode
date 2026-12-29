@@ -282,7 +282,9 @@ export default function persistentMode(pi: ExtensionAPI) {
 /** The active model when persistent mode can run on it. */
 function supportedModel(ctx: ExtensionContext): Model<ResponsesApi> | undefined {
 	const model = ctx.model;
-	if (model === undefined || !SUPPORTED_APIS.has(model.api) || !SUPPORTED_MODEL_IDS.has(model.id)) return undefined;
+	if (model === undefined || !SUPPORTED_APIS.has(model.api)) return undefined;
+	const baseId = model.id.slice(model.id.lastIndexOf("/") + 1);
+	if (!SUPPORTED_MODEL_IDS.has(baseId)) return undefined;
 	// The api was checked against SUPPORTED_APIS, which TypeScript cannot narrow a Model through.
 	return model as Model<ResponsesApi>;
 }

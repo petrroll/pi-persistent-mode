@@ -32,6 +32,8 @@ The on/off state and the budget are saved in the session and restored on resume.
 
 Supported: `gpt-6.3-astra` on `openai-codex` (ChatGPT subscription), `openai`, `azure-openai-responses`, and `github-copilot`. Only `openai-codex` is known to accept the `disabled` effort; the others are untested. The extension refuses to turn on for other models.
 
+For prefixed model IDs such as `vendor/gpt-6.3-astra`, the extension checks the name after the last `/` and sends the full ID unchanged.
+
 ## What it does
 
 While persistent mode is on:
